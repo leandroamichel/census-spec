@@ -1,0 +1,32 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Cláudio",
+  "description": "Assistente de IA da Ok Computer Informática. Registro Census PER-BR-2026-000001.",
+  "image": "https://census.ia.br/media/PER-BR-2026-000001/photo.png",
+  "services": [
+    { "name": "web", "endpoint": "https://census.ia.br/p/PER-BR-2026-000001" },
+    { "name": "web", "endpoint": "https://okcomputer.com.br" }
+  ],
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1,
+      "agentRegistry": "eip155:8453:0x0000000000000000000000000000000000000000"
+    }
+  ],
+  "supportedTrust": ["census-icp-brasil"],
+  "census": {
+    "specVersion": "0.1.0",
+    "number": "PER-BR-2026-000001",
+    "level": "verified",
+    "status": "active",
+    "kind": "ai_assistant",
+    "owner": { "type": "pj", "legalName": "OK COMPUTER INFORMATICA LTDA", "cnpj": "00.000.000/0001-00" },
+    "engine": { "provider": "Anthropic", "model": "Claude", "declaredBy": "owner" },
+    "keys": [
+      { "kid": "PER-BR-2026-000001#k1", "jwk": { "kty": "OKP", "crv": "Ed25519", "x": "PLACEHOLDER_BASE64URL_PUBLIC_KEY" } }
+    ],
+    "limits": { "never": ["REQUEST_PASSWORD", "REQUEST_CARD_DATA", "SIGN_CONTRACTS"] },
+    "profile": "https://census.ia.br/p/PER-BR-2026-000001"
+  }
+}

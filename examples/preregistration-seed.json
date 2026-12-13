@@ -1,0 +1,29 @@
+{
+  "$comment": "First pre-registration list (section 11). Public information only, from the concept document of 2026-12-13. CNPJs checked at Receita Federal on 2026-12-13. Records are created as 'unclaimed', with no logo or official photo. Sources must be attached to each record before publication.",
+  "brazil": [
+    { "name": "Lu", "brand": "Magalu", "probableOwner": { "legalName": "MAGAZINE LUIZA S/A", "cnpj": "47.960.950/0001-21" }, "kind": "ai_assistant" },
+    { "name": "Bia", "brand": "Bradesco", "probableOwner": { "legalName": "BANCO BRADESCO S.A.", "cnpj": "60.746.948/0001-12" }, "kind": "ai_assistant" },
+    { "name": "Aura", "brand": "Vivo", "probableOwner": { "legalName": "TELEFONICA BRASIL S.A.", "cnpj": "02.558.157/0001-62" }, "kind": "ai_assistant" },
+    { "name": "Nat", "brand": "Natura", "probableOwner": { "legalName": "NATURA COSMETICOS S/A", "cnpj": "71.673.990/0001-77" }, "kind": "ai_assistant" },
+    { "name": "CB", "brand": "Casas Bahia", "probableOwner": { "legalName": "GRUPO CASAS BAHIA S A - EM RECUPERACAO JUDICIAL", "cnpj": "33.041.260/0652-90" }, "kind": "human_operated" },
+    { "name": "Carina", "brand": "Carrefour", "probableOwner": { "legalName": "CARREFOUR COMERCIO E INDUSTRIA LTDA", "cnpj": "45.543.915/0001-81" }, "kind": "ai_assistant", "note": "No public source says which group company operates the persona." },
+    { "name": "Elô", "brand": "Cielo", "probableOwner": { "legalName": "CIELO S.A - INSTITUICAO DE PAGAMENTO", "cnpj": "01.027.058/0001-91" }, "kind": null },
+    { "name": "Sam", "brand": "Samsung", "probableOwner": { "legalName": "SAMSUNG ELETRONICA DA AMAZONIA LTDA", "cnpj": "00.280.273/0001-37" }, "kind": "human_operated", "note": "The persona may be managed by the Korean parent company." },
+    { "name": "Joice", "brand": "Oi", "probableOwner": { "legalName": "OI S.A. - FALIDA", "cnpj": "76.535.764/0001-43" }, "kind": "ai_assistant", "note": "Owner name shows FALIDA at Receita Federal (section 10.4)." },
+    { "name": "Theo", "brand": "Sicredi", "probableOwner": null, "kind": null, "note": "Owner not identified: Sicredi is a cooperative system with several CNPJs." },
+    { "name": "Ju", "brand": "Piracanjuba", "probableOwner": null, "kind": null, "note": "Owner not identified." },
+    { "name": "Mara", "brand": "Amaro", "probableOwner": null, "kind": null, "note": "Owner not identified." }
+  ],
+  "foreign": [
+    { "name": "Erica", "company": "Bank of America Corporation", "country": "US", "kind": "ai_assistant" },
+    { "name": "Alexa", "company": "Amazon.com, Inc.", "country": "US", "kind": "ai_assistant" },
+    { "name": "Siri", "company": "Apple Inc.", "country": "US", "kind": "ai_assistant" },
+    { "name": "Aura", "company": "Telefónica S.A.", "country": "ES", "kind": "ai_assistant" },
+    { "name": "Lil Miquela", "company": "Brud", "country": "US", "kind": "human_operated" },
+    { "name": "Aitana López", "company": "The Clueless", "country": "ES", "kind": null },
+    { "name": "Imma", "company": "ModelingCafe", "country": "JP", "kind": null },
+    { "name": "Shudu", "company": "Cameron-James Wilson", "country": "GB", "kind": null },
+    { "name": "Rozy", "company": "Sidus Studio X", "country": "KR", "kind": null },
+    { "name": "Kenza Layli", "company": "Phoenix AI", "country": "MA", "kind": null }
+  ]
+}

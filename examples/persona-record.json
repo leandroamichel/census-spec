@@ -1,0 +1,76 @@
+{
+  "$comment": "Illustrative public record of the pilot persona. CNPJ, phone and keys are placeholders. Fields with visibility 'owner' or 'registry' are NOT part of the public record and are shown in owner-area.json.",
+  "number": "PER-BR-2026-000001",
+  "name": "Cláudio",
+  "aliases": [],
+  "photo": "https://census.ia.br/media/PER-BR-2026-000001/photo.png",
+  "description": "Assistente de IA da Ok Computer Informática. Atende clientes sobre certificados digitais, manutenção e o Ok Hub 360.",
+  "purpose": "customer_service",
+  "languages": ["pt-BR"],
+  "kind": "ai_assistant",
+  "activeSince": "2026-01-01",
+  "registeredAt": "2026-12-13",
+  "validUntil": "2027-12-13",
+  "owner": {
+    "type": "pj",
+    "legalName": "OK COMPUTER INFORMATICA LTDA",
+    "tradeName": "Ok Computer Informática",
+    "cnpj": "00.000.000/0001-00"
+  },
+  "engine": {
+    "provider": "Anthropic",
+    "model": "Claude",
+    "since": "2026-01-01",
+    "declaredBy": "owner",
+    "history": []
+  },
+  "channels": [
+    {
+      "id": "ch1",
+      "type": "domain",
+      "value": "okcomputer.com.br",
+      "proof": { "method": "dns_txt", "provenAt": "2026-12-13", "nextCheck": "2027-03-13", "result": "proven" }
+    },
+    {
+      "id": "ch2",
+      "type": "whatsapp",
+      "value": "+55 51 0000-0000",
+      "proof": { "method": "otp", "provenAt": "2026-12-13", "nextCheck": "2027-03-13", "result": "proven" }
+    }
+  ],
+  "limits": {
+    "never": ["REQUEST_PASSWORD", "REQUEST_CARD_DATA", "SIGN_CONTRACTS"],
+    "may": ["SCHEDULE"],
+    "notes": "O Cláudio nunca pede senha nem dados de cartão."
+  },
+  "keys": [
+    {
+      "kid": "PER-BR-2026-000001#k1",
+      "status": "active",
+      "createdAt": "2026-12-13",
+      "jwk": { "kty": "OKP", "crv": "Ed25519", "x": "PLACEHOLDER_BASE64URL_PUBLIC_KEY" }
+    }
+  ],
+  "status": "active",
+  "statusReason": null,
+  "level": "verified",
+  "attestations": [
+    { "type": "cnpj_active", "checkedAt": "2026-12-13", "source": "Receita Federal" }
+  ],
+  "history": [
+    { "date": "2026-12-13", "event": "registered" },
+    { "date": "2026-12-13", "event": "owner_validated", "detail": "e-CNPJ ICP-Brasil" },
+    { "date": "2026-12-13", "event": "channel_proven", "detail": "ch1" },
+    { "date": "2026-12-13", "event": "channel_proven", "detail": "ch2" }
+  ],
+  "abuseContact": "https://census.ia.br/p/PER-BR-2026-000001/report",
+  "chain": {
+    "erc8004": {
+      "agentRegistry": "eip155:8453:0x0000000000000000000000000000000000000000",
+      "agentId": 1
+    },
+    "recordHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "salt": "PLACEHOLDER_HEX_32_BYTES",
+    "lastAnchorTx": null
+  }
+}

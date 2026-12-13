@@ -1,0 +1,25 @@
+{
+  "$comment": "Illustrative private part of the same record, visible only to the owner in the owner area. 'registry'-class fields (CPF, raw evidence, internal notes) are not shown here either.",
+  "number": "PER-BR-2026-000001",
+  "owner": {
+    "contactEmail": "contato@example.com",
+    "contactPhone": "+55 51 0000-0000",
+    "address": { "street": "…", "city": "…", "state": "RS", "postalCode": "…" },
+    "users": [
+      { "name": "Owner admin", "email": "admin@example.com", "role": "admin" }
+    ]
+  },
+  "billing": {
+    "plan": "verified",
+    "periodStart": "2026-12-13",
+    "periodEnd": "2027-12-13",
+    "invoices": []
+  },
+  "validationEvidenceDownloads": [
+    { "date": "2026-12-13", "type": "signed_membership_contract", "contract": "CT-2026-000001", "format": "PDF with PAdES signature (gov.br or ICP-Brasil)" },
+    { "date": "2026-12-13", "type": "cnpj_status_check" }
+  ],
+  "channelTokens": [
+    { "channel": "ch1", "dnsRecord": "_census.okcomputer.com.br TXT \"census-verify=PER-BR-2026-000001;token=PLACEHOLDER\"" }
+  ]
+}
