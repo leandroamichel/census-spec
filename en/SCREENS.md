@@ -125,6 +125,8 @@ Right below the search, four cards with the totals: **Registered personas** and 
 - A red banner replaces the status line for `suspended` and `revoked`, with the reason.
 - The "Report misuse" button goes to `abuseContact`.
 
+**Card check.** When the profile is opened from a card's QR code (`?carteira=<code>`), a box above it shows the card's status: green if valid, blue if replaced, expired or the persona is not active, red if revoked, unknown or belonging to another persona (SPEC 12.4).
+
 ### 4.1 Profile of an unclaimed record
 
 ```
@@ -228,6 +230,7 @@ Tabs: **Public profile · Channels · Keys · Private data · Documents · Histo
 | Keys | List of persona keys with status; add a key, retire a key, report a compromised key. |
 | Private data | Contact email and phone, address, natural-person name visibility switch. Visible only here. |
 | Documents | Download the signed registration statements, the Receita Federal checks and invoices. |
+| Public profile: ID card | Download the persona ID card as a signed PDF (SPEC 12.4). Only for a registered, active persona. Each download issues a new card and the previous one stops being valid. |
 | History | Full history, including private events (logins, team changes). |
 
 Actions: renew, pause (suspend at owner's request), transfer to another owner, close, request transfer of the on-chain token to own wallet.

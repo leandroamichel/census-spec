@@ -526,7 +526,35 @@ Each record has a QR code that encodes the public profile URL. The owner places 
 
 The QR code does not prove anything by itself: a fraudster can copy it. People MUST be told to check that the page opened is on `census.ia.br` and that the channel they are using appears on the profile as proven.
 
-### 12.4 Text lookup (WHOIS-style) **[Suggestion]**
+### 12.4 Persona ID card
+
+A registered persona (level *verified* or *unverified*) that is active gets a **persona ID card**: an identity document for the AI, as a card-size PDF (85.6 × 54 mm) with front and back. Pre-registered records have no card.
+
+| Side | Content |
+| --- | --- |
+| Front | Photo, name, registration number, owner (with CNPJ when there is one), type, trust level, status, issue date, expiry date and card code. |
+| Back | Verification QR code, how to verify, card code and a notice that the card identifies an AI, not a person. |
+
+Labels are in Portuguese and English on the same card. The design is Census's own and MUST NOT imitate official documents (CNH, RG, gov.br).
+
+**Issuing.** The owner downloads the card in the owner area, and Census can issue it in the admin panel. Each issue creates a new code in the format `CI-XXXX-XXXX` and replaces the previous card of the same persona. The card expires with the record; with no expiry date on the record, it is valid for one year from issue.
+
+**Signature.** The PDF is digitally signed by Census (PAdES, `ETSI.CAdES.detached`, RSA 3072 with SHA-256) with Census's own certificate, which is not ICP-Brasil. The public certificate is at `https://census.ia.br/.well-known/census-carteira.pem`. Any change to the file breaks the signature. PDF readers show the signer's identity as unknown, because the certificate does not come from an authority they recognize.
+
+**Verification.** The QR code opens `https://census.ia.br/p/<number>?carteira=<code>`. The page shows the profile and, above it, the card's current status:
+
+| Status | Meaning |
+| --- | --- |
+| `valida` | It is the persona's current card, not expired, and the persona is active. |
+| `substituida` | A newer card was issued for the same persona. |
+| `vencida` | The card has expired. |
+| `revogada` | Census cancelled the card. |
+| `persona_inativa` | The card was issued, but the persona is suspended, revoked or retired. |
+| `inexistente` | There is no card with that code. |
+
+If the code belongs to another persona, the page warns that the card may be fake. The same check is in the API: `GET /api/publico/carteira/<code>`. As with the profile QR code (12.3), people MUST check that the page opened is on `census.ia.br`.
+
+### 12.5 Text lookup (WHOIS-style) **[Suggestion]**
 
 `https://census.ia.br/whois/{query}` returns plain text, for people used to `whois`:
 
@@ -552,7 +580,7 @@ chain:        eip155:8453:0x… agentId 1
 
 (Values above are placeholders.)
 
-### 12.5 API
+### 12.6 API
 
 **[Suggestion]** REST API with JSON responses. Public reads are free with rate limits. Higher limits and write operations would be part of the future plan for companies.
 

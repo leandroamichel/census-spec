@@ -125,6 +125,8 @@ Logo abaixo da busca, quatro cartões com os totais: **Personas registradas** e 
 - Para `suspended` e `revoked`, uma faixa vermelha toma o lugar da linha de situação, com o motivo.
 - O botão "Denunciar uso indevido" leva ao `abuseContact`.
 
+**Conferência da carteira.** Quando o perfil abre pelo QR code de uma carteira (`?carteira=<código>`), aparece acima dele um quadro com a situação da carteira: verde se vale, azul se foi substituída, venceu ou a persona não está ativa, vermelho se foi revogada, não existe ou é de outra persona (SPEC 12.4).
+
 ### 4.1 Perfil de um registro pré-cadastrado
 
 ```
@@ -228,6 +230,7 @@ Abas: **Perfil público · Canais · Chaves · Dados privados · Documentos · H
 | Chaves | Lista das chaves da persona com a situação; acrescentar, aposentar, informar chave comprometida. |
 | Dados privados | Email e telefone de contato, endereço, opção de mostrar ou não o nome da pessoa física. Só aparecem aqui. |
 | Documentos | Baixar as declarações de registro assinadas, as consultas à Receita Federal e as faturas. |
+| Perfil público: carteira | Baixar a carteira da persona em PDF assinado (SPEC 12.4). Só para persona registrada e ativa. Cada download emite uma carteira nova e a anterior deixa de valer. |
 | Histórico | Histórico completo, incluindo eventos privados (acessos, mudanças na equipe). |
 
 Ações: renovar, pausar (suspender a pedido do dono), transferir para outro dono, encerrar, pedir a transferência do token na cadeia para a própria carteira.

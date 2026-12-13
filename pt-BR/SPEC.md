@@ -528,7 +528,35 @@ Cada registro tem um QR code com o endereço do perfil público. O dono coloca n
 
 O QR code sozinho não prova nada: um golpista pode copiá-lo. As pessoas DEVEM ser orientadas a conferir se a página aberta está em `census.ia.br` e se o canal que estão usando aparece no perfil como comprovado.
 
-### 12.4 Consulta em texto (estilo WHOIS) **[Sugestão]**
+### 12.4 Carteira da persona
+
+A persona registrada (nível *verificada* ou *não verificada*) e ativa ganha uma **carteira da persona**: um documento de identidade da IA, em PDF do tamanho de um cartão (85,6 × 54 mm), com frente e verso. Pré-cadastros não têm carteira.
+
+| Lado | Conteúdo |
+| --- | --- |
+| Frente | Foto, nome, número de registro, responsável (com CNPJ, quando houver), tipo, nível de confiança, situação, data de emissão, validade e código da carteira. |
+| Verso | QR code de conferência, instruções para conferir, código da carteira e o aviso de que a carteira identifica uma IA, não uma pessoa. |
+
+Os rótulos vêm em português e inglês no mesmo cartão. O visual é o do Census e NÃO DEVE imitar documentos oficiais (CNH, RG, gov.br).
+
+**Emissão.** O dono baixa a carteira na área do dono e o Census pode emiti-la no painel de administração. Cada emissão gera um código novo no formato `CI-XXXX-XXXX` e substitui a carteira anterior da mesma persona. A validade é a do registro; sem data de validade, é de um ano a partir da emissão.
+
+**Assinatura.** O PDF é assinado digitalmente pelo Census (PAdES, `ETSI.CAdES.detached`, RSA 3072 com SHA-256), com um certificado próprio do Census, que não é ICP-Brasil. O certificado público fica em `https://census.ia.br/.well-known/census-carteira.pem`. Qualquer alteração no arquivo quebra a assinatura. Os leitores de PDF mostram a identidade de quem assinou como desconhecida, porque o certificado não vem de uma autoridade reconhecida por eles.
+
+**Conferência.** O QR code abre `https://census.ia.br/p/<número>?carteira=<código>`. A página mostra o perfil e, acima dele, a situação da carteira agora:
+
+| Situação | Significado |
+| --- | --- |
+| `valida` | É a carteira atual da persona, dentro da validade, e a persona está ativa. |
+| `substituida` | Saiu uma carteira mais nova para a mesma persona. |
+| `vencida` | A validade da carteira passou. |
+| `revogada` | O Census cancelou a carteira. |
+| `persona_inativa` | A carteira foi emitida, mas a persona está suspensa, revogada ou encerrada. |
+| `inexistente` | Não há carteira com esse código. |
+
+Se o código for de outra persona, a página avisa que a carteira pode ser falsa. A mesma consulta existe na API: `GET /api/publico/carteira/<código>`. Como no QR code do perfil (12.3), a pessoa DEVE conferir que a página aberta está em `census.ia.br`.
+
+### 12.5 Consulta em texto (estilo WHOIS) **[Sugestão]**
 
 `https://census.ia.br/whois/{consulta}` devolve texto puro, para quem está acostumado com `whois`:
 
@@ -554,7 +582,7 @@ chain:        eip155:8453:0x… agentId 1
 
 (Os valores acima são fictícios.)
 
-### 12.5 API
+### 12.6 API
 
 **[Sugestão]** API REST com respostas em JSON. A leitura pública é gratuita, com limite de uso. Limites maiores e operações de escrita fariam parte do futuro plano para empresas.
 
